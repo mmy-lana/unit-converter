@@ -1,59 +1,60 @@
-# UnitConverter
+# Unit Converter (Weight, Temp, Data, Length, Area)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.0.6.
+A compact, mobile-first utility layout built to convert everyday standard and specialized units instantly.
 
-## Development server
+🚀 **Live Demo:** [https://unit-converter-gilt-two.vercel.app/](https://unit-converter-gilt-two.vercel.app/)
 
-To start a local development server, run:
+---
 
-```bash
-ng serve
-```
+## 🛠️ Tech Stack & Architecture
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+*   **Framework:** Angular 22.x (using modern Standalone Components & Signals for reactive state)
+*   **Styling:** Tailwind CSS v4 (using native `@tailwindcss/postcss` for lightning-fast styling)
+*   **Design Pattern:** Domain-driven feature structures combined with Atomic UI primitives (Card, Input, Select)
 
-## Code scaffolding
+---
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## ⚡ Features
 
-```bash
-ng generate component component-name
-```
+1.  **Weight Engine:** Kilogram, Gram, Milligram, Metric Ton, Pound, Ounce, and Stone.
+2.  **Temperature Engine:** Celsius, Fahrenheit, and Kelvin.
+3.  **Digital Storage Engine:** Byte, Kilobyte, Megabyte, Gigabyte, Terabyte, Petabyte, and Exabyte.
+4.  **Length / Distance Engine:** Nanometer (chip scale), Micrometer, Millimeter, Centimeter, Meter, Kilometer, Inch, Foot, Yard, and Mile.
+5.  **Area / Land Engine:** Square Meter, Square Centimeter, Square Kilometer, Hectare (Hektar), Acre, and Square Foot.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+*Optimized with rounding precision safety to completely eliminate floating-point calculation artifacts.*
 
-```bash
-ng generate --help
-```
+---
 
-## Building
+## 💻 Getting Started
 
-To build the project run:
+### Development Server
 
+1.  **Clone the repository and install dependencies:**
+    ```bash
+    npm install
+    ```
+
+2.  **Start the local development server:**
+    ```bash
+    ng serve
+    ```
+
+3.  Once running, open your browser and navigate to `http://localhost:4200/`.
+
+---
+
+## 📦 Production & Deployment
+
+### Building
+
+To compile the production-optimized build artifacts:
 ```bash
 ng build
 ```
+The optimized assets will be outputted to the `dist/unit-converter/browser` directory.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### Deployment Configuration
+The repository includes out-of-the-box support for:
+*   **Vercel** via `vercel.json` rewrite routing
+*   **Netlify** via `netlify.toml` rewrite routing
