@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SEO-001: real sitemap file (static, served from the web root alongside the
+     SPA shell). The app is a single-route public utility, so the one indexable
+     URL is advertised here. Placeholder origin: replace
+     https://unit-converter.example.com/ with the real deployment origin when
+     deploying (see README → Deployment), and keep it in sync with
+     public/robots.txt and the canonical/og:url tags in src/index.html. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://unit-converter.example.com/</loc>
+  </url>
+</urlset>

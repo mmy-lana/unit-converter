@@ -1,0 +1,10 @@
+# SEO-001: real crawl file (static, served from the web root alongside the SPA
+# shell). UnitConverter is a public, client-side utility, so indexing is
+# intended. Placeholder origin — replace unit-converter.example.com with the
+# real deployment origin when deploying (see README → Deployment), and keep it
+# in sync with public/sitemap.xml and the canonical/og:url tags in
+# src/index.html.
+User-agent: *
+Allow: /
+
+Sitemap: https://unit-converter.example.com/sitemap.xml

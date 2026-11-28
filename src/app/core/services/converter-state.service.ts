@@ -55,6 +55,39 @@ export class ConverterService {
     return parseFloat(num.toPrecision(12));
   }
 
+  /**
+   * Display formatting policy (UI-002 / UI-003).
+   *
+   * - No input (`null` / `NaN`) renders as `''` — components show an explicit
+   *   empty marker ('—'), never a numeric `0`.
+   * - `0` renders as '0'.
+   * - Finite values with 1e-6 <= |x| < 1e15 render as plain decimal with up
+   *   to 12 significant digits (the internal `strip` precision), trailing
+   *   zeros trimmed and no thousands grouping, so the NIST-exact constants
+   *   display verbatim: 0.45359237, 28.349523125, 6.35029318, 4046.8564224,
+   *   0.09290304.
+   * - Any other finite value (|x| < 1e-6 or |x| >= 1e15) renders in scientific
+   *   notation with 12 significant digits ('1e-12', '1e+24').
+   * - Overflow (non-finite result) renders as '∞' / '-∞'.
+   */
+  formatResult(value: number | null): string {
+    if (value === null || Number.isNaN(value)) return '';
+    if (value === 0) return '0';
+    if (!Number.isFinite(value)) return value > 0 ? '∞' : '-∞';
+    const abs = Math.abs(value);
+    if (abs >= 1e-6 && abs < 1e15) {
+      const exp = Number.parseInt(abs.toExponential(11).split('e')[1], 10);
+      const fractionDigits = Math.min(100, Math.max(0, 11 - exp));
+      return this.trimZeros(value.toFixed(fractionDigits));
+    }
+    const [mantissa, exponent] = value.toExponential(11).split('e');
+    return `${this.trimZeros(mantissa)}e${exponent}`;
+  }
+
+  private trimZeros(str: string): string {
+    return str.includes('.') ? str.replace(/\.?0+$/, '') : str;
+  }
+
   convertWeight(value: number, from: string, to: string): number {
     const fromRate = this.weightRates[from];
     const toRate = this.weightRates[to];

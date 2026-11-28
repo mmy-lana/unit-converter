@@ -6,9 +6,9 @@ import { Component, input } from '@angular/core';
   template: `
     <div class="rounded-xl border border-neutral-200 bg-white p-4 shadow-xs dark:border-neutral-800 dark:bg-neutral-900">
       @if (title()) {
-        <h3 class="mb-3 text-xs font-semibold tracking-wider text-neutral-500 uppercase dark:text-neutral-400">
+        <h2 class="mb-3 text-xs font-semibold tracking-wider text-neutral-500 uppercase dark:text-neutral-400">
           {{ title() }}
-        </h3>
+        </h2>
       }
       <ng-content></ng-content>
     </div>
